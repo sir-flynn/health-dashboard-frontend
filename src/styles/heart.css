@@ -1,0 +1,83 @@
+/* Apple Health: the chart, its figures, and the set-up page */
+.heart-chart { height: 220px; margin-bottom: 16px; }
+
+.heart-chart svg { display: block; overflow: visible; }
+
+.heart-chart text { fill: var(--red); font-size: 16px; }
+
+.heart-chart path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+
+.heart-guide { stroke: var(--line); }
+
+.heart-mark { stroke: var(--red); stroke-dasharray: 2 6; opacity: 0.7; }
+
+.heart-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0 0 24px; }
+
+.heart-facts dt { color: var(--red); font-size: 16px; }
+
+.heart-facts dd { margin: 0; font-size: 22px; font-weight: 800; }
+
+.steps { margin: 12px 0; padding-left: 1.5em; list-style: decimal; }
+
+.steps li { padding: 6px 0 6px 4px; }
+
+.steps li::marker { color: var(--red); font-weight: 800; }
+
+.file { position: relative; display: grid; place-items: center; cursor: pointer; }
+
+.file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+
+.file:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+
+.file.is-busy { opacity: 0.5; }
+
+.copy { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+
+.copy div { min-width: 0; }
+
+.copy small { display: block; color: var(--red); font-size: 16px; }
+
+.copy code { font: inherit; white-space: pre-line; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+.copy .text { flex: none; }
+
+.debrief { margin: 20px 0 8px; padding: 18px; border: 2px solid var(--red); border-radius: 20px; background: var(--coal); }
+
+.debrief h2 { margin: 0 0 8px; }
+
+.debrief > p + p, .debrief h3 + ul { margin-top: 8px; }
+
+.debrief .quiet { margin-top: 14px; }
+
+.findings h3 { margin: 20px 0 6px; font-size: 20px; }
+
+.findings li { padding: 12px 0; border-top: 1px solid var(--line); }
+
+.findings small { display: block; color: var(--red); font-size: 16px; font-weight: 800; }
+
+.findings strong { font-weight: 600; }
+
+.findings p { color: var(--soft); font-size: 17px; }
+
+.findings .is-minor small, .findings .is-minor strong { font-weight: 400; }
+
+/* The Shortcut steps */
+.steps + h3, .quiet + h3 { margin: 28px 0 4px; font-size: 20px; }
+
+.finished { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--coal); }
+
+.finished figcaption { margin-bottom: 8px; color: var(--red); font-size: 16px; }
+
+.finished p { padding: 4px 0; }
+
+.finished span { display: inline-block; padding: 1px 12px; border-radius: 14px; background: var(--soft); color: #000; font-weight: 600; }
+
+details { border-top: 1px solid var(--line); }
+
+summary { min-height: 52px; padding: 12px 0; font-weight: 600; cursor: pointer; }
+
+.problems div { padding: 12px 0; }
+
+.problems dt { font-weight: 700; }
+
+.problems dd { margin: 4px 0 0; color: var(--soft); }

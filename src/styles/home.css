@@ -1,0 +1,85 @@
+/* Home */
+.hero.is-home { justify-content: flex-end; height: calc(330px + env(safe-area-inset-top)); margin-top: calc(-16px - env(safe-area-inset-top)); }
+
+.hero.is-home .course { bottom: 110px; }
+
+.hero.is-home .course::before { content: none; }
+
+.is-home h1 { font-size: clamp(44px, 14vw, 64px); font-weight: 900; letter-spacing: -0.03em; }
+
+.is-home p { max-width: 21em; font-weight: 600; }
+
+.week { display: grid; grid-template-columns: repeat(7, 1fr); margin: 12px 0 28px; }
+
+.week li { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--red); font-size: 16px; }
+
+.week span { display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid var(--ember); border-radius: 50%; background: var(--coal); color: #fff; font-weight: 800; }
+
+.week .is-today { color: #fff; }
+
+.week .is-today span { border-color: var(--red); background: var(--red); color: #000; }
+
+.banner { margin: 18px 0 28px; padding: 16px; border: 2px solid var(--red); border-radius: 20px; background: var(--coal); }
+
+.row-actions { margin-top: 4px; }
+
+.day-toggle, .recent button { display: flex; flex-direction: column; width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; }
+
+.day-toggle { padding: 14px 0; }
+
+.day-block.is-focus .day-toggle { border-top: 3px solid var(--red); }
+
+.days > .quiet { margin-bottom: 14px; }
+
+.day-toggle span { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; font-weight: 800; line-height: 1.2; }
+
+.day-toggle em { color: var(--soft); font-size: 17px; font-style: normal; font-weight: 600; }
+
+.day-toggle small { color: var(--red); font-size: 17px; }
+
+.day-block > div { padding-bottom: 24px; }
+
+.slot-row, .board-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+
+.slot-main, .board-row div { display: flex; flex-direction: column; min-width: 0; }
+
+.slot-main strong, .board-row strong, .recent strong { font-weight: 600; }
+
+.slot-main span, .board-row small { color: var(--red); font-size: 16px; }
+
+.slot-weight, .board-row b { font-weight: 800; white-space: nowrap; }
+
+.recent button { min-height: 64px; padding: 10px 0; }
+
+.recent button span { color: var(--red); font-size: 16px; }
+
+.suggestion + .board { margin-top: 20px; }
+
+/* Past sessions */
+.history { margin-top: 28px; }
+
+.history > li { padding: 16px 0; border-top: 1px solid var(--line); }
+
+.history h2 { margin: 0 0 6px; font-size: 20px; }
+
+.history p { margin-top: 6px; }
+
+.logged li { display: flex; justify-content: space-between; }
+
+.logged strong { font-weight: 600; }
+
+.logged small { color: var(--red); font-size: 16px; }
+
+.said { padding: 10px 14px; border-radius: 12px; background: var(--coal); }
+
+/* Lock screen */
+.pin-input { width: 100%; margin-top: 24px; padding: 8px 0; border: 0; border-bottom: 3px solid var(--red); border-radius: 0; background: transparent; font-size: 36px; font-weight: 800; }
+
+.day-block .row-actions + .slot-sub { margin-top: 14px; }
+
+/* Setup */
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 20px; }
+
+.choices button { min-height: 52px; padding: 0; border: 2px solid var(--red); border-radius: 26px; background: var(--coal); font-size: 18px; font-weight: 800; }
+
+.choices .is-on { border-color: #fff; background: #fff; color: #000; }

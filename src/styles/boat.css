@@ -1,0 +1,51 @@
+/* The boat, its wake and the rings around it. No filters: this is redrawn on every frame. */
+.wake-foam-new { stop-color: var(--soft); stop-opacity: 0.45; }
+
+.wake-foam-old { stop-color: var(--soft); stop-opacity: 0; }
+
+.wake-line-new { stop-color: #fff; }
+
+.wake-line-old { stop-color: #fff; stop-opacity: 0.6; }
+
+.course .wake-churn { fill: #ffe9e5; opacity: 0.75; }
+
+.course .wake-flecks { stroke: #ffd9d2; stroke-width: 2.4; stroke-linecap: round; opacity: 0.8; }
+
+.course .wake-line { stroke-width: 4; }
+
+.course .boat-bow-wave { fill: #ffe9e5; opacity: 0.8; }
+
+.course .boat-spray { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+
+/* The dark edge keeps the boat clear of the foam and of the pale light. */
+.course .boat-side { fill: var(--ember); stroke: #00000073; stroke-width: 6; }
+
+.course .boat-hull { fill: #ffd9d2; }
+
+.course .boat-deck { fill: #5a0d07; }
+
+.course .boat-seats { fill: var(--red); }
+
+.course .boat-light { fill: #fff; }
+
+/* Rocks on the spot. It never moves off the line. */
+.boat-rocking { animation: boat-rock 3.8s ease-in-out infinite alternate; }
+
+@keyframes boat-rock {
+  from { transform: rotate(calc(var(--sway) * -2deg)) scale(calc(1 - var(--sway) * 0.015)); }
+  to { transform: rotate(calc(var(--sway) * 2deg)) scale(calc(1 + var(--sway) * 0.02)); }
+}
+
+.course .ripple { stroke: var(--soft); stroke-width: 1.6; vector-effect: non-scaling-stroke; opacity: 0; animation: ripple 4.4s linear infinite; }
+
+.course .ripple.is-late { animation-delay: -2.2s; }
+
+@keyframes ripple {
+  from { transform: scale(0.95); opacity: 0; }
+  20% { opacity: 0.8; }
+  to { transform: scale(1.5, 2.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat-rocking, .course .ripple { animation: none; }
+}

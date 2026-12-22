@@ -1,0 +1,47 @@
+/* The water behind the line. Only transform and opacity move, so a phone can draw it without effort. */
+.sea { position: absolute; inset: 0; opacity: 0.85; }
+
+.sea > * { position: absolute; inset: 0 auto 0 0; }
+
+.sea-water {
+  width: calc(100% + 780px);
+  background: url("../assets/night-sea.jpg") 0 50% / 780px 560px;
+}
+
+.sea-swell {
+  width: calc(100% + 1120px);
+  background: url("../assets/night-sea.jpg") 0 30% / 1120px 804px;
+  animation: sea-drift 38s linear infinite, sea-swell 7s ease-in-out infinite;
+  --repeat: -1120px;
+}
+
+/* Cloud over the moon: soft dark areas that leave the water lit in patches. */
+.sea-patches {
+  width: calc(100% + 900px);
+  background:
+    radial-gradient(170px 30% at 170px 24%, #000000f2, transparent) 0 0 / 900px 100% repeat-x,
+    radial-gradient(210px 26% at 420px 72%, #000000f2, transparent) 0 0 / 900px 100% repeat-x,
+    radial-gradient(130px 34% at 640px 38%, #000000f2, transparent) 0 0 / 900px 100% repeat-x,
+    radial-gradient(150px 24% at 790px 80%, #000000e6, transparent) 0 0 / 900px 100% repeat-x;
+  animation: sea-drift 24s linear infinite;
+  --repeat: -900px;
+}
+
+@keyframes sea-drift {
+  to { transform: translateX(var(--repeat)); }
+}
+
+@keyframes sea-swell {
+  0%, 100% { opacity: 0.1; }
+  35% { opacity: 0.8; }
+  60% { opacity: 0.3; }
+  80% { opacity: 0.65; }
+}
+
+/* Nothing behind an open timer needs to move. */
+body:has(dialog[open]) .hero .sea > * { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-swell, .sea-patches { animation: none; }
+  .sea-swell { opacity: 0.4; }
+}

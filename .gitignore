@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.local
+backup*.json
+*.zip
+export.xml
+apple_health_export/
+
+# Working copies made by Claude Code agents
+.claude/worktrees/

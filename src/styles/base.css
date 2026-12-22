@@ -1,0 +1,130 @@
+/* Night feed: a boat on dark water under red light. White is what to read first. */
+:root {
+  --night: #000;
+  --red: #ff4034;
+  --soft: #ffb3a8;
+  --ember: #7a150d;
+  --coal: #240403;
+  --line: #4a100b;
+  color-scheme: dark;
+  color: #fff;
+  background: var(--night);
+  font-family: "Overpass Variable", sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body { overflow-x: hidden; }
+
+button, input, textarea { font: inherit; color: inherit; }
+
+button { touch-action: manipulation; cursor: pointer; }
+
+button:disabled { opacity: 0.5; cursor: default; }
+
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+h1, h2, p { margin: 0; }
+
+h1 { font-size: 34px; font-weight: 800; line-height: 1.1; }
+
+h2 { margin: 32px 0 8px; font-size: 24px; font-weight: 800; }
+
+ol, ul { list-style: none; margin: 0; padding: 0; }
+
+.shell {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+.quiet, .suggestion, .goal, .slot-sub, .where { color: var(--red); font-size: 17px; }
+
+.suggestion { margin-top: 8px; }
+
+.goal { margin-top: 32px; }
+
+.error { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--ember); font-weight: 600; }
+
+/* Actions */
+.primary, .ghost, .danger {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 2px solid var(--red);
+  border-radius: 30px;
+  background: transparent;
+  text-align: center;
+  font-weight: 600;
+}
+
+.primary { background: var(--red); color: #000; font-size: 20px; font-weight: 800; }
+
+.danger { border-color: #fff; background: #fff; color: #000; }
+
+.row-actions, .dock-actions { display: flex; gap: 10px; }
+
+.row-actions > *, .dock-actions > .primary { flex: 1; }
+
+.dock-actions > .ghost { width: 34%; }
+
+.text { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--red); font-weight: 600; }
+
+.text.is-on { color: #fff; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0 -20px 8px;
+  padding: 4px 20px;
+  background: #000000e6;
+}
+
+.top-actions { display: flex; gap: 18px; }
+
+/* The feed. It fills whatever holds it and fades into the page at the top and bottom. */
+.course { position: relative; overflow: hidden; }
+
+.course::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(#000, transparent 16%, transparent 84%, #000); }
+
+.course svg { position: absolute; inset: 0; z-index: 2; }
+
+.course path { fill: none; stroke-linejoin: round; }
+
+/* Light: the whole feed changes with the phase. */
+.course::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); opacity: 0; transition: opacity 0.15s, background 0.15s; }
+
+.course.is-red::before { opacity: 0.5; }
+
+.course.is-pale::before { background: #ff9a8c; opacity: 0.6; }
+
+.course .course-rail { stroke: var(--red); stroke-width: 1.5; opacity: 0.5; }
+
+.course .course-wake { stroke: #fff; stroke-width: 5; }
+
+.course .course-ahead { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+
+.course .course-dot { fill: var(--red); stroke: #fff; stroke-width: 4; }
+
+/* The feed with words over it. */
+.hero { position: relative; display: flex; flex-direction: column; justify-content: center; height: 270px; margin: 0 -20px; padding: 0 20px; }
+
+.hero .course { position: absolute; inset: 0; }
+
+.hero .course::before { z-index: 3; opacity: 1; background: linear-gradient(90deg, #000000e6, #000000b3 35%, transparent 62%); }
+
+.hero > :not(.course) { position: relative; z-index: 4; }
+
+::placeholder { color: var(--soft); opacity: 1; }
