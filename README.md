@@ -30,6 +30,15 @@ Open http://127.0.0.1:5173 and use the code `local-dev`. The workouts are made u
 
 Deploy the backend first. Its README has the steps and settings. Then run `./scripts/deploy-site.sh` here.
 
+## Put it on your phone
+
+It opens full screen from its own icon, like an app.
+
+- **iPhone**: open your address in Safari, tap Share, then Add to Home Screen. Keep Open as Web App on if you see it. Some other browsers, such as Brave, cannot do this, but you only need Safari this once.
+- **Android**: open it in Chrome, then choose Add to Home screen or Install app from the menu.
+
+On an iPhone the icon keeps its own storage, so enter the site code there once, and save any unfinished exercise in the browser first.
+
 ## Apple Health, if you want it
 
 The log works without it. With an iPhone and an Apple Watch, each workout can also show heart rate, sleep, body weight and active energy. Open Apple Health at the bottom of the home page for the steps, with the text to paste and help for common errors. Past workouts can be filled in from a Health export.
