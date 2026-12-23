@@ -24,6 +24,8 @@ export function GetReady({
   rest,
   onAdjust,
   onBegin,
+  writing,
+  onReady,
   children,
 }: {
   exercise: SessionExercise;
@@ -32,6 +34,9 @@ export function GetReady({
   rest: Rest | null;
   onAdjust: (delta: number) => void;
   onBegin: (startAt: number, pocket: boolean) => void;
+  /** A set never starts by itself in the middle of a note. */
+  writing: boolean;
+  onReady: () => void;
   children: ReactNode;
 }) {
   const { tempo } = exercise;
@@ -39,21 +44,23 @@ export function GetReady({
   const [now, setNow] = useState(Date.now);
   const [ready, setReady] = useState(false);
   const left = rest ? restLeft(rest, now) : 0;
-  const waiting = rest !== null && ready;
+  const waiting = rest !== null && ready && !writing;
   const course = useMemo(() => (tempo ? repCourse(tempo, goal) : holdCourse), [tempo, goal]);
 
   useClock(false, (time) => {
     setNow(time);
     if (!rest || !ready) return;
     const seconds = restLeft(rest, time);
-    if (seconds < MISSED || goal < 1) setReady(false);
+    if (seconds < MISSED || goal < 1 || writing) setReady(false);
     else if (seconds <= COUNT_IN) onBegin(restEnd(rest), false);
   });
 
   function sayReady() {
     unlockAudio();
-    if (left > COUNT_IN) setReady(true);
-    else startNow();
+    if (left > COUNT_IN) {
+      setReady(true);
+      onReady();
+    } else startNow();
   }
 
   function startNow() {

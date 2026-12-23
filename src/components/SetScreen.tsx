@@ -9,6 +9,7 @@ import { GetReady } from "./GetReady";
 import { RateSet } from "./RateSet";
 import { Screen } from "./Screen";
 import { SetControls } from "./SetControls";
+import { SetNote } from "./SetNote";
 import { SetRunner } from "./SetRunner";
 
 interface Run {
@@ -29,6 +30,7 @@ export function SetScreen({
   onAdjust,
   onDone,
   onRate,
+  onNote,
   onSkipWarmups,
   onClose,
 }: {
@@ -41,12 +43,14 @@ export function SetScreen({
   onAdjust: (delta: number) => void;
   onDone: (amount: number, startedAt: number, endedAt: number) => void;
   onRate: (rir: number) => void;
+  onNote: (note: string) => void;
   onSkipWarmups: () => void;
   onClose: () => void;
 }) {
   const [run, setRun] = useState<Run | null>(null);
   /** What the set was going to be, for doing it again after stopping early. */
   const [aim, setAim] = useState<SetResult | null>(null);
+  const [writing, setWriting] = useState(false);
   const timed = exercise.loadMode === "seconds";
   const now = step.kind === "warmup" ? log.warmups[step.index] : log.sets[step.index];
   const goal = (timed ? log.sets[step.index].seconds : now.reps) || 0;
@@ -56,6 +60,7 @@ export function SetScreen({
   function begin(startAt: number, pocket: boolean) {
     setAim(timed ? { seconds: goal } : { reps: goal });
     setRun({ startAt, pocket, rest });
+    setWriting(false);
     onRest(null); // Otherwise the rest alarm would sound in the middle of the set.
   }
 
@@ -88,6 +93,8 @@ export function SetScreen({
           rest={rest}
           onAdjust={onAdjust}
           onBegin={begin}
+          writing={writing}
+          onReady={() => setWriting(false)}
         >
           <SetControls exercise={exercise} value={now} onChange={onChange} />
           {step.kind === "warmup" ? (
@@ -97,6 +104,7 @@ export function SetScreen({
           ) : null}
         </GetReady>
       )}
+      {run ? null : <SetNote value={log.feedback} open={writing} onOpen={() => setWriting(true)} onChange={onNote} />}
     </Screen>
   );
 }

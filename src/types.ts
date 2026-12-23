@@ -32,6 +32,8 @@ export interface Warmup {
   weightKg: number;
   reps: number;
   note?: string;
+  startedAt?: string;
+  at?: string;
 }
 
 export interface SetResult {

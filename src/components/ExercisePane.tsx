@@ -86,16 +86,13 @@ export function ExercisePane({
 
   /** The rest starts the moment the set ends, before anything is typed or tapped. */
   function finishSet({ kind, index }: Step, amount: number, startedAt: number, endedAt: number) {
+    const times = { startedAt: new Date(startedAt).toISOString(), at: new Date(endedAt).toISOString() };
     if (kind === "warmup") {
-      patchWarmup(index, { reps: amount });
+      patchWarmup(index, { reps: amount, ...times });
       warmupDone(endedAt);
       return;
     }
-    patchSet(index, {
-      ...(exercise.loadMode === "seconds" ? { seconds: amount } : { reps: amount }),
-      startedAt: new Date(startedAt).toISOString(),
-      at: new Date(endedAt).toISOString(),
-    });
+    patchSet(index, { ...(exercise.loadMode === "seconds" ? { seconds: amount } : { reps: amount }), ...times });
     onRest({ startedAt: endedAt, seconds: restAfter(exercise) });
   }
 
@@ -160,7 +157,9 @@ export function ExercisePane({
           onChange={patchWarmup}
           onDone={() => {
             unlockAudio();
-            warmupDone(Date.now());
+            const now = Date.now();
+            patchWarmup(warmed, { at: new Date(now).toISOString() });
+            warmupDone(now);
           }}
         />
       ) : null}
@@ -233,6 +232,7 @@ export function ExercisePane({
           onAdjust={onAdjustRest}
           onDone={(amount, startedAt, endedAt) => finishSet(step, amount, startedAt, endedAt)}
           onRate={(rir) => rate(step.index, rir)}
+          onNote={setFeedback}
           onSkipWarmups={() => setSkipWarmups(true)}
           onClose={() => setDoing(false)}
         />
