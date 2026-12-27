@@ -7,10 +7,15 @@ import type { RunLine } from "../types";
 export function Runs({ version }: { version: number }) {
   const [runs, setRuns] = useState<RunLine[]>([]);
   const [asking, setAsking] = useState(0);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.runs().then(setRuns).catch((err: unknown) => {
+    const show = (loaded: RunLine[]) => {
+      setRuns(loaded);
+      setError("");
+    };
+    api.runs().then(show).catch((err: unknown) => {
       if (err instanceof ApiError && err.status === 401) return;
       setError(err instanceof Error ? err.message : "Your runs did not load.");
     });
@@ -18,19 +23,22 @@ export function Runs({ version }: { version: number }) {
 
   async function remove(start: number) {
     setError("");
+    setBusy(true);
     try {
       await api.removeRun(start);
       setRuns((all) => all.filter((run) => run.start !== start));
     } catch (err) {
       setError(err instanceof Error ? err.message : "That run was not removed.");
+    } finally {
+      setBusy(false);
     }
   }
 
-  if (error) return <p className="error">{error}</p>;
-  if (!runs.length) return null;
+  if (!runs.length) return error ? <p className="error">{error}</p> : null;
   return (
     <details>
       <summary>Runs found: {runs.length}</summary>
+      {error ? <p className="error">{error}</p> : null}
       <ul className="board">
         {runs.map((run) => (
           <li key={run.start} className="board-row">
@@ -39,7 +47,7 @@ export function Runs({ version }: { version: number }) {
               <small>{formatDate(run.date)}</small>
             </div>
             {asking === run.start ? (
-              <button className="danger" onClick={() => void remove(run.start)}>Remove for good</button>
+              <button className="danger" disabled={busy} onClick={() => void remove(run.start)}>Remove for good</button>
             ) : (
               <button className="text" aria-label={`Remove the run on ${formatDate(run.date)}`} onClick={() => setAsking(run.start)}>Remove</button>
             )}
