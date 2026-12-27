@@ -26,7 +26,6 @@ export function SetScreen({
   exercise,
   log,
   step,
-  skipWarmups,
   rest,
   onChange,
   onRest,
@@ -40,7 +39,6 @@ export function SetScreen({
   exercise: SessionExercise;
   log: Draft;
   step: Step;
-  skipWarmups: boolean;
   rest: Rest | null;
   onChange: (patch: SetResult) => void;
   onRest: (rest: Rest | null) => void;
@@ -60,7 +58,7 @@ export function SetScreen({
   const goal = (timed ? log.sets[step.index].seconds : now.reps) || 0;
   const load = exercise.loadMode === "kg" || exercise.loadMode === "per_side" ? `, ${weightLabel(exercise, now.weightKg || 0)}` : "";
   const name = stepName(step, log);
-  const timeLeft = (resting: number) => liftSeconds(exercise, log, resting, skipWarmups);
+  const timeLeft = (resting: number) => liftSeconds(exercise, log, resting);
 
   function begin(startAt: number, pocket: boolean) {
     setAim(timed ? { seconds: goal } : { reps: goal });

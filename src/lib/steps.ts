@@ -6,10 +6,10 @@ export interface Step {
   index: number;
 }
 
-export function nextStep({ warmups, warmed, sets }: Draft, skipWarmups = false): Step | null {
+export function nextStep({ warmups, warmed, skipped, sets }: Draft): Step | null {
   const index = sets.findIndex((set) => set.rir === undefined);
   if (index === -1) return null;
-  if (index === 0 && !sets[0].at && !skipWarmups && warmed < warmups.length) return { kind: "warmup", index: warmed };
+  if (index === 0 && !sets[0].at && !skipped && warmed < warmups.length) return { kind: "warmup", index: warmed };
   return { kind: sets[index].at ? "rate" : "set", index };
 }
 

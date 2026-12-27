@@ -49,10 +49,9 @@ export function ExercisePane({
   onRest: (rest: Rest | null) => void;
   onAdjustRest: (delta: number) => void;
 }) {
-  const { log, setFeedback, patchSet, refit, patchWarmup, countWarmup, addSet, removeSet } = useSetLog(sessionId, exercise);
+  const { log, setFeedback, patchSet, refit, patchWarmup, countWarmup, skipWarmups, addSet, removeSet } = useSetLog(sessionId, exercise);
   const [picked, setPicked] = useState<number | null>(null);
   const [doing, setDoing] = useState(false);
-  const [skipWarmups, setSkipWarmups] = useState(false);
   const [missing, setMissing] = useState(false);
   const wrapUp = useRef<HTMLDivElement>(null);
   const { warmups, warmed, sets, feedback } = log;
@@ -60,7 +59,7 @@ export function ExercisePane({
   const nextSet = sets.findIndex((set) => set.rir === undefined);
   const open = picked ?? nextSet;
   const shown = sets[open === -1 ? sets.length - 1 : open];
-  const step = exercise.tempo || exercise.loadMode === "seconds" ? nextStep(log, skipWarmups) : null;
+  const step = exercise.tempo || exercise.loadMode === "seconds" ? nextStep(log) : null;
   const swipe = useSwipe({ onLeft: () => void save(), onRight: canSkip ? () => void onSkip() : undefined });
 
   function rate(index: number, rir: number) {
@@ -228,7 +227,6 @@ export function ExercisePane({
           exercise={exercise}
           log={log}
           step={step}
-          skipWarmups={skipWarmups}
           rest={rest}
           onChange={(patch) => (step.kind === "warmup" ? patchWarmup(step.index, patch) : patchSet(step.index, patch))}
           onRest={onRest}
@@ -236,7 +234,7 @@ export function ExercisePane({
           onDone={(amount, startedAt, endedAt) => finishSet(step, amount, startedAt, endedAt)}
           onRate={(rir) => rate(step.index, rir)}
           onNote={setFeedback}
-          onSkipWarmups={() => setSkipWarmups(true)}
+          onSkipWarmups={skipWarmups}
           onClose={() => setDoing(false)}
         />
       ) : null}

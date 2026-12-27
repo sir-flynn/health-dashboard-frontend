@@ -70,5 +70,5 @@ button.readout { width: 100%; padding: 0; border: 0; background: none; color: in
 .pocket .is-holding { border: 5px solid var(--red); }
 
 @media (max-width: 350px) {
-  .rest p span { display: none; }
+  .rest .peek[aria-pressed="false"] span { display: none; }
 }

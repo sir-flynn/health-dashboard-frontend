@@ -33,7 +33,7 @@ export function RestBar({
 
   return (
     <aside className={over ? "rest is-over" : "rest"} aria-label="Rest timer">
-      <button type="button" className="peek" onClick={peek}>
+      <button type="button" className="peek" aria-pressed={peeking} aria-description="Shows the time left on this lift" onClick={peek}>
         <strong>{peeking ? aboutMinutes(timeLeft(left)) : over ? `+${clock(-left)}` : clock(Math.ceil(left))}</strong>
         <span>{peeking ? "min left" : over ? "Rest done" : `of ${clock(rest.seconds)}`}</span>
       </button>

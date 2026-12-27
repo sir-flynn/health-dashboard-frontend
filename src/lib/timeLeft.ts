@@ -8,12 +8,12 @@ import { nextStep } from "./steps.ts";
 const UNPACED = 40;
 
 /** Seconds until the last set of a lift is done: the rest that is running, then every set still to come and the rests between them. */
-export function liftSeconds(exercise: SessionExercise, log: Draft, resting: number, skipWarmups = false): number {
+export function liftSeconds(exercise: SessionExercise, log: Draft, resting: number): number {
   const { tempo } = exercise;
   const work = (reps = 0) => (tempo ? repSeconds(tempo) * reps : UNPACED);
   const rated = log.sets.filter((set) => set.rir !== undefined);
   const between = restAfter(exercise, rated.at(-1), rated.at(-2));
-  const warmups = nextStep(log, skipWarmups)?.kind === "warmup" ? log.warmups.slice(log.warmed) : [];
+  const warmups = nextStep(log)?.kind === "warmup" ? log.warmups.slice(log.warmed) : [];
   const todo = [
     ...warmups.map((set) => ({ work: work(set.reps), rest: WARMUP_REST })),
     ...log.sets.filter((set) => set.rir === undefined && !set.at).map((set) => ({ work: set.seconds ?? work(set.reps), rest: between })),

@@ -111,7 +111,7 @@ test("a lift goes from warm-ups to sets, and asks about each set before the next
   const log = { warmups, warmed: 0, sets: [{ reps: 8 }, { reps: 8 }], feedback: "" };
   const at = "2026-12-21T07:00:00Z";
   assert.deepEqual(nextStep(log), { kind: "warmup", index: 0 });
-  assert.deepEqual(nextStep(log, true), { kind: "set", index: 0 });
+  assert.deepEqual(nextStep({ ...log, skipped: true }), { kind: "set", index: 0 });
   assert.deepEqual(nextStep({ ...log, warmed: 1 }), { kind: "set", index: 0 });
   assert.deepEqual(nextStep({ ...log, sets: [{ reps: 8, at }, { reps: 8 }] }), { kind: "rate", index: 0 });
   assert.deepEqual(nextStep({ ...log, sets: [{ reps: 8, at, rir: 2 }, { reps: 8 }] }), { kind: "set", index: 1 });
@@ -180,7 +180,7 @@ test("the time left counts the rest, the sets to come and the rests between them
   const exercise = { loadMode: "kg", restSec: 100, restMax: 180, tempo } as SessionExercise; // 5 seconds a rep
   const log = { warmups: [{ weightKg: 11, reps: 6 }], warmed: 0, sets: [{ reps: 10 }, { reps: 10 }], feedback: "" };
   assert.equal(liftSeconds(exercise, log, 0), 30 + 60 + 50 + 100 + 50);
-  assert.equal(liftSeconds(exercise, log, 0, true), 50 + 100 + 50);
+  assert.equal(liftSeconds(exercise, { ...log, skipped: true }, 0), 50 + 100 + 50);
   const resting = { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }, { reps: 10 }, { reps: 10 }] };
   assert.equal(liftSeconds(exercise, resting, 40), 40 + 50 + 100 + 50);
   assert.equal(liftSeconds(exercise, { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }] }, 40), 40);

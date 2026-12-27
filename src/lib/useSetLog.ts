@@ -40,6 +40,7 @@ export function useSetLog(sessionId: string, exercise: SessionExercise) {
     patchWarmup: (index: number, patch: Partial<Warmup>) =>
       setLog((current) => ({ ...current, warmups: current.warmups.map((w, i) => (i === index ? { ...w, ...patch } : w)) })),
     countWarmup: () => setLog((current) => ({ ...current, warmed: current.warmed + 1 })),
+    skipWarmups: () => setLog((current) => ({ ...current, skipped: true })),
     addSet: () =>
       setLog((current) => {
         const { weightKg, reps, seconds } = current.sets[current.sets.length - 1];

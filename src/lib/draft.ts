@@ -4,6 +4,8 @@ import type { SetResult, Warmup } from "../types";
 export interface Draft {
   warmups: Warmup[];
   warmed: number;
+  /** The rest of the warm-up was skipped. */
+  skipped?: boolean;
   sets: SetResult[];
   feedback: string;
 }
