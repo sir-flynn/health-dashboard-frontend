@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api";
 import { HealthImport } from "../components/HealthImport";
+import { Runs } from "../components/Runs";
 import { ShortcutSteps } from "../components/ShortcutSteps";
 import { formatDate } from "../lib/format";
 import type { HeartSession, HeartStatus, HeartSummary } from "../types";
@@ -10,6 +11,7 @@ export function AppleHealth() {
   const navigate = useNavigate();
   const [status, setStatus] = useState<HeartStatus | null>(null);
   const [error, setError] = useState("");
+  const [imports, setImports] = useState(0);
 
   const load = useCallback(async () => {
     setError("");
@@ -25,6 +27,11 @@ export function AppleHealth() {
     void load();
   }, [load]);
 
+  async function finished() {
+    setImports((count) => count + 1);
+    await load();
+  }
+
   return (
     <main className="shell">
       <header className="topbar">
@@ -37,8 +44,9 @@ export function AppleHealth() {
       {status ? (
         <>
           {status.sessions.length ? <Matched sessions={status.sessions} onOpen={(id) => navigate(`/history/${id}`)} /> : null}
+          <Runs version={imports} />
           <ShortcutSteps syncKey={status.key} />
-          {status.sessions.length ? <HealthImport sessions={status.sessions} onDone={load} /> : null}
+          {status.sessions.length ? <HealthImport sessions={status.sessions} onDone={finished} /> : null}
         </>
       ) : null}
     </main>

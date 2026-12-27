@@ -6,6 +6,8 @@ import type { HeartSession } from "../types";
 
 /** Sleep and weight from just before the first workout count too. */
 const WEEK = 7 * 24 * 3600;
+/** The most runs the log keeps. */
+const RUNS = 1000;
 
 /** Catches up on past workouts from the file the Health app exports. */
 export function HealthImport({ sessions, onDone }: { sessions: HeartSession[]; onDone: () => Promise<void> }) {
@@ -29,7 +31,9 @@ export function HealthImport({ sessions, onDone }: { sessions: HeartSession[]; o
         const body = forSession(data, session);
         if (body) matched += (await patiently(() => api.syncHeart(body))).matched;
       }
-      setStatus(matched ? `${matched} of ${sessions.length} workouts updated.` : "Nothing new. Every workout it could match is already up to date.");
+      const runs = data.runs.length ? (await patiently(() => api.saveRuns(data.runs.slice(-RUNS)))).saved : 0;
+      const updated = [matched ? `${matched} of ${sessions.length} workouts updated.` : "", runs ? `${runs} runs added or updated.` : ""];
+      setStatus(updated.filter(Boolean).join(" ") || "Nothing new. Everything it could use is already up to date.");
       await onDone();
     } catch (err) {
       setStatus("");
@@ -47,7 +51,7 @@ export function HealthImport({ sessions, onDone }: { sessions: HeartSession[]; o
         <li>Tap Export All Health Data. It can take a few minutes.</li>
         <li>Choose Save to Files, then come back here and pick that zip.</li>
       </ol>
-      <p className="quiet">The file is read on your phone. Only the data around your gym sessions is sent to your log.</p>
+      <p className="quiet">The file is read on your phone. Only the data around your gym sessions, and the date, distance and time of each run, is sent to your log.</p>
       <label className={busy ? "primary file is-busy" : "primary file"}>
         Choose the export
         <input type="file" accept=".zip,application/zip" disabled={busy || !sessions.length} onChange={(event) => void run(event)} />

@@ -41,7 +41,7 @@ export function ShortcutSteps({ syncKey }: { syncKey: string }) {
       </ol>
       <CopyField label="Address" value={`${window.location.origin}/api/apple-health/sync`} />
       <CopyField label="Key" value={syncKey} />
-      <p className="quiet">The key can add readings and nothing else, so it cannot open your log. Only what surrounds a gym session is kept.</p>
+      <p className="quiet">The key can add readings and nothing else, so it cannot open your log. Only what surrounds a gym session is kept, and your runs if you add them below.</p>
 
       <h3>4. Make it automatic</h3>
       <ol className="steps">

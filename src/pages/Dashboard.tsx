@@ -96,6 +96,13 @@ export function Dashboard() {
         ))}
       </ol>
 
+      {data.run ? (
+        <p className="last-run">
+          <small>Last run, {formatDate(data.run.date)}</small>
+          {data.run.text}
+        </p>
+      ) : null}
+
       {active ? (
         <section className="banner">
           <p>

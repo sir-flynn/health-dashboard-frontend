@@ -49,7 +49,10 @@ const XML = `<?xml version="1.0"?>
  <Record type="HKQuantityTypeIdentifierRestingHeartRate" unit="count/min" startDate="2026-11-14 00:10:00 +0000" endDate="2026-11-14 20:00:00 +0000" value="61"/>
  <Record type="HKCategoryTypeIdentifierSleepAnalysis" startDate="2026-11-13 23:00:00 +0000" endDate="2026-11-14 06:00:00 +0000" value="HKCategoryValueSleepAnalysisAsleepCore"/>
  <Record type="HKCategoryTypeIdentifierSleepAnalysis" startDate="2026-11-13 22:00:00 +0000" endDate="2026-11-14 06:30:00 +0000" value="HKCategoryValueSleepAnalysisInBed"/>
- <Workout workoutActivityType="HKWorkoutActivityTypeRunning" startDate="2026-11-14 02:30:00 +0000" endDate="2026-11-14 03:30:00 +0000"/>
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="30" durationUnit="min" totalDistance="3.1" totalDistanceUnit="mi" startDate="2024-05-05 09:00:00 +0100" endDate="2024-05-05 09:31:00 +0100"/>
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="28.5" durationUnit="min" startDate="2026-11-14 02:30:00 +0000" endDate="2026-11-14 03:30:00 +0000">
+  <WorkoutStatistics type="HKQuantityTypeIdentifierDistanceWalkingRunning" startDate="2026-11-14 02:30:00 +0000" sum="5.02" unit="km"/>
+ </Workout>
  <Workout workoutActivityType="HKWorkoutActivityTypeTraditionalStrengthTraining" duration="45" durationUnit="min" startDate="2026-11-14 07:46:00 +0000" endDate="2026-11-14 08:34:00 +0000">
   <WorkoutStatistics type="HKQuantityTypeIdentifierActiveEnergyBurned" startDate="2026-11-14 07:46:00 +0000" sum="1255.2" unit="kJ"/>
  </Workout>
@@ -62,6 +65,10 @@ test("a Health export is read and cut down to one session", async () => {
   const file = zip({ "apple_health_export/export_cda.xml": "<nothing/>", "apple_health_export/export.xml": XML });
   const data = await readExport(file, since, () => {});
   assert.equal(data.heart.length, 2);
+  assert.deepEqual(data.runs.map(({ start, metres, seconds }) => [start, Math.round(metres), seconds]), [
+    ["2024-05-05T09:00:00+01:00", 4989, 1800],
+    ["2026-11-14T02:30:00+00:00", 5020, 1710],
+  ]);
   const session = { id: "a", title: "Upper", date: "2026-11-14", from: at("07:45:00"), to: at("08:30:00") };
   const sync = forSession(data, session)!;
   assert.deepEqual(sync.heart, { times: "2026-11-14T08:00:05+00:00", values: "112" });

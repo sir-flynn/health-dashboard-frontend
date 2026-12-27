@@ -1,4 +1,4 @@
-import type { HeartSession, HeartSync, SyncedWorkout } from "../types";
+import type { ExportedRun, HeartSession, HeartSync, SyncedWorkout } from "../types";
 import { openInZip } from "./zip.ts";
 
 interface Reading {
@@ -21,6 +21,8 @@ export interface HealthExport {
   weight: Reading[];
   sleep: Sleep[];
   workouts: (SyncedWorkout & { from: number; to: number })[];
+  /** Every run in the export, however old. */
+  runs: ExportedRun[];
 }
 
 const DAY = 24 * 3600;
@@ -36,9 +38,12 @@ const KINDS = {
 } as const;
 const SLEEP = "HKCategoryTypeIdentifierSleepAnalysis";
 const ENERGY = "HKQuantityTypeIdentifierActiveEnergyBurned";
+const DISTANCE = "HKQuantityTypeIdentifierDistanceWalkingRunning";
 const ACTIVITY = "HKWorkoutActivityType";
 const KG: Record<string, number> = { kg: 1, lb: 0.45359237, st: 6.35029318 };
 const KJ = 4.184;
+const METRES: Record<string, number> = { km: 1000, mi: 1609.344, m: 1 };
+const SECONDS: Record<string, number> = { min: 60, s: 1, sec: 1, hr: 3600 };
 
 /** Apple writes "2026-12-19 08:00:05 +0000". Safari needs it as ISO. */
 function iso(text: string): string {
@@ -61,10 +66,16 @@ function kcal(value: string, unit: string): number {
   return unit === "kJ" ? amount / KJ : amount;
 }
 
-/** Collects what matters, one line at a time. Anything from before `since` (Unix seconds) is skipped. */
+/** Zero when it is missing or in a unit this does not know. */
+function scaled(value: string, unit: string, scales: Record<string, number>): number {
+  return (Number(value) || 0) * (scales[unit] ?? 0);
+}
+
+/** Collects what matters, one line at a time. Anything but runs from before `since` (Unix seconds) is skipped. */
 export function collector(since: number) {
-  const out: HealthExport = { heart: [], resting: [], weight: [], sleep: [], workouts: [] };
+  const out: HealthExport = { heart: [], resting: [], weight: [], sleep: [], workouts: [], runs: [] };
   let workout: HealthExport["workouts"][number] | null = null;
+  let run: ExportedRun | null = null;
 
   function record(line: string) {
     const type = attribute(line, "type");
@@ -79,8 +90,8 @@ export function collector(since: number) {
       return;
     }
     const kind = KINDS[type as keyof typeof KINDS];
-    const scaled = kind === "weight" ? String(Number(value) * (KG[attribute(line, "unit")] ?? NaN)) : value;
-    out[kind].push({ at, time: start, value: scaled });
+    const amount = kind === "weight" ? String(Number(value) * (KG[attribute(line, "unit")] ?? NaN)) : value;
+    out[kind].push({ at, time: start, value: amount });
   }
 
   function line(text: string) {
@@ -89,22 +100,30 @@ export function collector(since: number) {
       const start = iso(attribute(text, "startDate"));
       const end = iso(attribute(text, "endDate"));
       const from = seconds(start);
+      const type = attribute(text, "workoutActivityType").replace(ACTIVITY, "");
       workout = null;
+      run = null;
+      if (type === "Running") {
+        const metres = scaled(attribute(text, "totalDistance"), attribute(text, "totalDistanceUnit"), METRES);
+        run = { start, end, metres, seconds: scaled(attribute(text, "duration"), attribute(text, "durationUnit"), SECONDS) };
+        out.runs.push(run);
+      }
       if (!(from >= since)) return;
       workout = {
         from,
         to: seconds(end),
         start,
         end,
-        type: attribute(text, "workoutActivityType").replace(ACTIVITY, ""),
+        type,
         kcal: kcal(attribute(text, "totalEnergyBurned"), attribute(text, "totalEnergyBurnedUnit")),
       };
       out.workouts.push(workout);
       return;
     }
-    if (workout && text.includes("<WorkoutStatistics ") && attribute(text, "type") === ENERGY) {
-      workout.kcal = kcal(attribute(text, "sum"), attribute(text, "unit"));
-    }
+    if (!text.includes("<WorkoutStatistics ")) return;
+    const type = attribute(text, "type");
+    if (workout && type === ENERGY) workout.kcal = kcal(attribute(text, "sum"), attribute(text, "unit"));
+    if (run && type === DISTANCE) run.metres = scaled(attribute(text, "sum"), attribute(text, "unit"), METRES);
   }
 
   return { line, out };

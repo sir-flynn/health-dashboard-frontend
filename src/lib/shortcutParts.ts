@@ -17,6 +17,16 @@ export const HEART: ShortcutPart = {
 
 export const OTHERS: ShortcutPart[] = [
   {
+    search: "Walking + Running Distance",
+    extra: "This shows your last run on the home page. Also add a filter for Source, and pick your watch.",
+    fields: [
+      { heading: "DISTANCE STARTS", detail: DATE },
+      { heading: "DISTANCE ENDS", detail: "End Date" },
+      { heading: "DISTANCE VALUES", detail: "Value" },
+      { heading: "DISTANCE UNITS", detail: "Unit" },
+    ],
+  },
+  {
     search: "Sleep",
     fields: [
       { heading: "SLEEP STARTS", detail: DATE },

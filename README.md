@@ -42,7 +42,7 @@ On an iPhone the icon keeps its own storage, so enter the site code there once, 
 
 ## Apple Health, if you want it
 
-The log works without it. With an iPhone and an Apple Watch, each workout can also show heart rate, sleep, body weight and active energy. Open Apple Health at the bottom of the home page for the steps, with the text to paste and help for common errors. Past workouts can be filled in from a Health export.
+The log works without it. With an iPhone and an Apple Watch, each workout can also show heart rate, sleep, body weight and active energy. Open Apple Health at the bottom of the home page for the steps, with the text to paste and help for common errors. Past workouts can be filled in from a Health export. If you run, the home page shows your last run, your best time over that distance and whether you are getting faster. Runs never change your gym weights.
 
 ## Not medical advice
 

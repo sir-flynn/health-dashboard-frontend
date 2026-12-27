@@ -272,6 +272,21 @@ export interface HeartSync {
   workouts: SyncedWorkout[];
 }
 
+/** One run in words. Start is in Unix seconds. */
+export interface RunLine {
+  start: number;
+  date: string;
+  text: string;
+}
+
+export interface ExportedRun {
+  start: string;
+  end: string;
+  metres: number;
+  /** Without any pauses. */
+  seconds: number;
+}
+
 export interface HeartSynced {
   message: string;
   matched: number;
@@ -284,7 +299,6 @@ export interface LastLog {
   effort?: string;
 }
 
-/** One workout of the week. It can be done on any day. */
 /** One gym day of the week. */
 export interface GymDay {
   /** The weekday it is planned for. */
@@ -312,6 +326,8 @@ export interface Overview {
   activeSession?: Session;
   recent: Session[];
   last: Record<string, LastLog>;
+  /** The last run, with the best time and the direction. Missing until there is one. */
+  run?: RunLine;
 }
 
 export interface SaveBody {

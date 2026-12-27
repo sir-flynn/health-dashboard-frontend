@@ -1,4 +1,4 @@
-import type { Debrief, HeartDetail, HeartStatus, HeartSync, HeartSynced, NewLift, Overview, Programme, SaveBody, Session, Setup, Workout } from "./types";
+import type { Debrief, ExportedRun, HeartDetail, HeartStatus, HeartSync, HeartSynced, NewLift, Overview, Programme, RunLine, SaveBody, Session, Setup, Workout } from "./types";
 
 const PIN_KEY = "hd-pin";
 
@@ -94,6 +94,9 @@ export const api = {
   heartStatus: () => request<HeartStatus>("/api/apple-health"),
   syncHeart: (body: HeartSync) =>
     request<HeartSynced>("/api/apple-health/sync", { method: "POST", body: JSON.stringify(body) }),
+  runs: () => request<RunLine[]>("/api/runs"),
+  saveRuns: (runs: ExportedRun[]) => request<{ saved: number }>("/api/runs", { method: "POST", body: JSON.stringify({ runs }) }),
+  removeRun: (start: number) => request<void>(`/api/runs/${start}`, { method: "DELETE" }),
   checkPin: async (pin: string) => {
     const res = await fetch("/api/overview", { headers: { "x-site-pin": pin } });
     if (res.status === 401) throw new ApiError(401, "That code is not right.");
