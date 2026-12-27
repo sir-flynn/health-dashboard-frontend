@@ -7,6 +7,7 @@ import { Summary } from "../components/Summary";
 import { clearSessionDrafts, readDraft, readNotesDraft, writeNotesDraft } from "../lib/draft";
 import { rangeLabel, weightLabel } from "../lib/format";
 import { shiftRest, type Rest } from "../lib/rest";
+import { liftSeconds } from "../lib/timeLeft";
 import { useWakeLock } from "../lib/useWakeLock";
 import type { SaveBody, Session, SessionExercise } from "../types";
 
@@ -138,6 +139,10 @@ export function Workout() {
   }
 
   const exercise = session.queue[index];
+  const timeLeft = (resting: number) => {
+    const log = readDraft(session.id, exercise.exerciseId);
+    return log ? liftSeconds(exercise, log, resting) : resting;
+  };
   const upcoming = nextExercise(session.queue, index);
   const anotherLeft = session.queue.some((item, itemIndex) => itemIndex !== index && item.status !== "done");
   const later = session.queue
@@ -162,7 +167,7 @@ export function Workout() {
             ) : null}
           </div>
         </header>
-        {rest ? <RestBar key={rest.startedAt} rest={rest} onAdjust={adjustRest} onRung={markRung} onStop={() => setRest(null)} /> : null}
+        {rest ? <RestBar key={rest.startedAt} rest={rest} timeLeft={timeLeft} onAdjust={adjustRest} onRung={markRung} onStop={() => setRest(null)} /> : null}
       </div>
       <div className="segments" aria-hidden="true">
         {session.queue.map((item, itemIndex) => (

@@ -13,11 +13,13 @@
 
 .rest progress::-moz-progress-bar { background: var(--red); }
 
-.rest p { display: flex; align-items: baseline; gap: 8px; margin-right: auto; white-space: nowrap; }
+.rest .peek { display: flex; align-items: center; gap: 8px; margin-right: auto; white-space: nowrap; }
 
 .rest strong { font-size: 36px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 
 .rest button { min-width: 52px; min-height: 48px; padding: 0 12px; border: 2px solid var(--red); border-radius: 24px; background: transparent; font-weight: 600; white-space: nowrap; }
+
+.rest .peek { min-width: 0; padding: 0; border: 0; border-radius: 0; font-weight: inherit; }
 
 .rest.is-over { background: var(--red); color: #000; }
 
@@ -49,6 +51,8 @@ dialog::backdrop { background: var(--night); }
 .screen .rate { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
 .readout { display: flex; align-items: center; gap: 22px; min-height: 112px; }
+
+button.readout { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
 
 .readout strong { min-width: 80px; font-size: clamp(76px, 25vw, 112px); font-weight: 900; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 

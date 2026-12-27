@@ -7,6 +7,7 @@ import { useSetLog } from "../lib/useSetLog";
 import { useSwipe } from "../lib/useSwipe";
 import type { SaveBody, SessionExercise } from "../types";
 import { AboutLift } from "./AboutLift";
+import { FormTips } from "./FormTips";
 import { NoteField } from "./NoteField";
 import { SetRow } from "./SetRow";
 import { SetScreen } from "./SetScreen";
@@ -133,6 +134,7 @@ export function ExercisePane({
         <p className="suggestion">First time on this lift. Start light. The app changes the weight after each set, until you finish with 1 to 3 reps left.</p>
       ) : null}
       {exercise.cue ? <p className="cue">{exercise.cue}</p> : null}
+      <FormTips technique={exercise.technique} />
       {exercise.swaps && exercise.status !== "done" ? (
         <SwapPicker options={exercise.swaps} current={exercise.exerciseId} busy={busy} onSwap={(id) => void onSwap(id)} />
       ) : null}
@@ -226,6 +228,7 @@ export function ExercisePane({
           exercise={exercise}
           log={log}
           step={step}
+          skipWarmups={skipWarmups}
           rest={rest}
           onChange={(patch) => (step.kind === "warmup" ? patchWarmup(step.index, patch) : patchSet(step.index, patch))}
           onRest={onRest}

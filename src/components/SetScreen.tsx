@@ -3,8 +3,10 @@ import type { Draft } from "../lib/draft";
 import { weightLabel } from "../lib/format";
 import { restLeft, type Rest } from "../lib/rest";
 import { stepName, type Step } from "../lib/steps";
+import { liftSeconds } from "../lib/timeLeft";
 import { plannedAmount } from "../lib/useSetLog";
 import type { SessionExercise, SetResult } from "../types";
+import { FormTips } from "./FormTips";
 import { GetReady } from "./GetReady";
 import { RateSet } from "./RateSet";
 import { Screen } from "./Screen";
@@ -24,6 +26,7 @@ export function SetScreen({
   exercise,
   log,
   step,
+  skipWarmups,
   rest,
   onChange,
   onRest,
@@ -37,6 +40,7 @@ export function SetScreen({
   exercise: SessionExercise;
   log: Draft;
   step: Step;
+  skipWarmups: boolean;
   rest: Rest | null;
   onChange: (patch: SetResult) => void;
   onRest: (rest: Rest | null) => void;
@@ -56,6 +60,7 @@ export function SetScreen({
   const goal = (timed ? log.sets[step.index].seconds : now.reps) || 0;
   const load = exercise.loadMode === "kg" || exercise.loadMode === "per_side" ? `, ${weightLabel(exercise, now.weightKg || 0)}` : "";
   const name = stepName(step, log);
+  const timeLeft = (resting: number) => liftSeconds(exercise, log, resting, skipWarmups);
 
   function begin(startAt: number, pocket: boolean) {
     setAim(timed ? { seconds: goal } : { reps: goal });
@@ -83,7 +88,7 @@ export function SetScreen({
           onCancel={() => cancel(run.rest)}
         />
       ) : step.kind === "rate" ? (
-        <RateSet exercise={exercise} set={log.sets[step.index]} rest={rest} onChange={onChange} onRate={onRate} onAgain={() => onChange({ at: undefined, ...(aim ?? plannedAmount(exercise)) })} />
+        <RateSet exercise={exercise} set={log.sets[step.index]} rest={rest} timeLeft={timeLeft} onChange={onChange} onRate={onRate} onAgain={() => onChange({ at: undefined, ...(aim ?? plannedAmount(exercise)) })} />
       ) : (
         <GetReady
           key={name}
@@ -95,6 +100,7 @@ export function SetScreen({
           onBegin={begin}
           writing={writing}
           onReady={() => setWriting(false)}
+          timeLeft={timeLeft}
         >
           <SetControls exercise={exercise} value={now} onChange={onChange} />
           {step.kind === "warmup" ? (
@@ -105,6 +111,7 @@ export function SetScreen({
         </GetReady>
       )}
       {run ? null : <SetNote value={log.feedback} open={writing} onOpen={() => setWriting(true)} onChange={onNote} />}
+      {run ? null : <FormTips technique={exercise.technique} />}
     </Screen>
   );
 }

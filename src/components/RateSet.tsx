@@ -11,6 +11,7 @@ export function RateSet({
   exercise,
   set,
   rest,
+  timeLeft,
   onChange,
   onRate,
   onAgain,
@@ -18,6 +19,7 @@ export function RateSet({
   exercise: SessionExercise;
   set: SetResult;
   rest: Rest | null;
+  timeLeft: (resting: number) => number;
   onChange: (patch: SetResult) => void;
   onRate: (rir: number) => void;
   onAgain: () => void;
@@ -26,7 +28,7 @@ export function RateSet({
   useClock(false, setNow);
   return (
     <>
-      {rest ? <RestReadout rest={rest} now={now} /> : null}
+      {rest ? <RestReadout rest={rest} now={now} timeLeft={timeLeft} /> : null}
       <div className="rate">
         <h2>How was that?</h2>
         <p className="quiet">Change these if you did something different.</p>

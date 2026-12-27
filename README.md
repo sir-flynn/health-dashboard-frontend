@@ -10,6 +10,7 @@ This is the site. The API and the setup guide are in [health-dashboard-backend](
 - The first workout finds your starting weights. After that, the app says when to add weight, hold or step down.
 - Change the plan in the app: gym days, workouts, lifts, sets and your own lifts. Works in kg or lb, with the plates and machine weights your gym has.
 - Pace this set opens a full-screen pacer with light, sound and vibration. Vibration works in Chrome on Android only, and only while the screen is on, so pocket mode blacks the screen out and ignores touches instead of locking.
+- Tap the rest timer to see how long the whole lift still takes. Every lift in the starter plan has form tips.
 - Unsaved sets are kept on the phone until the exercise is saved.
 - Notes can be written on each exercise and on the whole workout.
 

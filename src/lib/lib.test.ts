@@ -5,6 +5,7 @@ import { dots, dotTimes, heading, holdCourse, repCourse, trace } from "./course.
 import { beatAt, phaseWord, repSeconds } from "./pacer.ts";
 import { clock, restAfter, restLeft, shiftRest } from "./rest.ts";
 import { nextStep } from "./steps.ts";
+import { aboutMinutes, liftSeconds } from "./timeLeft.ts";
 import { nextTry, settle } from "./findWeight.ts";
 import { addSlot, moveSlot, planned, setsNow } from "./slots.ts";
 import { evenStack, platesLabel, readStack, stepWeight, totalLabel } from "./weights.ts";
@@ -173,4 +174,17 @@ test("a workout can be put in another order, with its usual sets", () => {
   assert.equal(setsNow({ exerciseId: "a", sets: 3 }, { ...raised, raised: false }), 3);
   const more = addSlot(slots, lifts[2]);
   assert.deepEqual(moveSlot(more, 2, -1).map((slot) => slot.exerciseId), ["a", "c", "b"]);
+});
+
+test("the time left counts the rest, the sets to come and the rests between them", () => {
+  const exercise = { loadMode: "kg", restSec: 100, restMax: 180, tempo } as SessionExercise; // 5 seconds a rep
+  const log = { warmups: [{ weightKg: 11, reps: 6 }], warmed: 0, sets: [{ reps: 10 }, { reps: 10 }], feedback: "" };
+  assert.equal(liftSeconds(exercise, log, 0), 30 + 60 + 50 + 100 + 50);
+  assert.equal(liftSeconds(exercise, log, 0, true), 50 + 100 + 50);
+  const resting = { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }, { reps: 10 }, { reps: 10 }] };
+  assert.equal(liftSeconds(exercise, resting, 40), 40 + 50 + 100 + 50);
+  assert.equal(liftSeconds(exercise, { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }] }, 40), 40);
+  assert.equal(liftSeconds({ ...exercise, tempo: undefined, loadMode: "seconds" }, { ...log, warmups: [], sets: [{ seconds: 45 }] }, -5), 45);
+  assert.equal(aboutMinutes(245), "~4");
+  assert.equal(aboutMinutes(10), "~1");
 });

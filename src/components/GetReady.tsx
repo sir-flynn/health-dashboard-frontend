@@ -26,6 +26,7 @@ export function GetReady({
   onBegin,
   writing,
   onReady,
+  timeLeft,
   children,
 }: {
   exercise: SessionExercise;
@@ -37,6 +38,7 @@ export function GetReady({
   /** A set never starts by itself in the middle of a note. */
   writing: boolean;
   onReady: () => void;
+  timeLeft: (resting: number) => number;
   children: ReactNode;
 }) {
   const { tempo } = exercise;
@@ -78,7 +80,7 @@ export function GetReady({
       {rest === null ? (
         <Readout value={tempo ? goal : clock(goal)} word={tempo ? "reps" : "Hold"} detail={tempo ? `${repSeconds(tempo)} seconds each` : "The line ends at your target"} />
       ) : (
-        <RestReadout rest={rest} now={now} note={waiting ? `${name} starts at zero` : undefined} />
+        <RestReadout rest={rest} now={now} note={waiting ? `${name} starts at zero` : undefined} timeLeft={timeLeft} />
       )}
       {left > 0 ? (
         <div className="swap">
