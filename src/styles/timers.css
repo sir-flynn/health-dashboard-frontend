@@ -71,4 +71,6 @@ button.readout { width: 100%; padding: 0; border: 0; background: none; color: in
 
 @media (max-width: 350px) {
   .rest .peek[aria-pressed="false"] span { display: none; }
+
+  .rest .peek[aria-pressed="true"] ~ [aria-label] { display: none; }
 }

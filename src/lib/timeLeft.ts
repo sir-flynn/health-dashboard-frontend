@@ -18,10 +18,11 @@ export function liftSeconds(exercise: SessionExercise, log: Draft, resting: numb
     ...warmups.map((set) => ({ work: work(set.reps), rest: WARMUP_REST })),
     ...log.sets.filter((set) => set.rir === undefined && !set.at).map((set) => ({ work: set.seconds ?? work(set.reps), rest: between })),
   ];
+  if (!todo.length) return 0;
   const total = todo.reduce((sum, set) => sum + set.work + set.rest, Math.max(0, resting));
-  return total - (todo.at(-1)?.rest ?? 0);
+  return total - todo[todo.length - 1].rest;
 }
 
 export function aboutMinutes(seconds: number): string {
-  return `~${Math.max(1, Math.round(seconds / 60))}`;
+  return seconds <= 0 ? "0" : `~${Math.max(1, Math.round(seconds / 60))}`;
 }

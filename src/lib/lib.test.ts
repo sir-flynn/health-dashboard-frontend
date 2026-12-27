@@ -183,8 +183,9 @@ test("the time left counts the rest, the sets to come and the rests between them
   assert.equal(liftSeconds(exercise, { ...log, skipped: true }, 0), 50 + 100 + 50);
   const resting = { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }, { reps: 10 }, { reps: 10 }] };
   assert.equal(liftSeconds(exercise, resting, 40), 40 + 50 + 100 + 50);
-  assert.equal(liftSeconds(exercise, { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }] }, 40), 40);
+  assert.equal(liftSeconds(exercise, { ...log, warmed: 1, sets: [{ reps: 10, rir: 2, at: "x" }] }, 40), 0);
   assert.equal(liftSeconds({ ...exercise, tempo: undefined, loadMode: "seconds" }, { ...log, warmups: [], sets: [{ seconds: 45 }] }, -5), 45);
   assert.equal(aboutMinutes(245), "~4");
   assert.equal(aboutMinutes(10), "~1");
+  assert.equal(aboutMinutes(0), "0");
 });
