@@ -72,9 +72,10 @@ export function alarm(signals: Signals) {
   if (signals.vibrate) buzz([250, 120, 250, 120, 500]);
 }
 
-/** The pitch climbs on the way up and falls on the way down. */
-export function phaseSound(phase: PhaseName, seconds: number) {
+/** The pitch climbs on the way up and falls on the way down. A move at the top has its own high note. */
+export function phaseSound(phase: PhaseName, seconds: number, topMoves: boolean) {
   if (phase === "lift") tone(330, 660, seconds, 0.18);
+  else if (phase === "top" && topMoves) tone(880, 880, seconds, 0.18);
   else if (phase === "lower") tone(660, 330, seconds, 0.1);
 }
 

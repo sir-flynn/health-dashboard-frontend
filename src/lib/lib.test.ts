@@ -128,6 +128,15 @@ test("you hover between reps and set the weight down after the last", () => {
   assert.equal(phaseWord("rest", { ...press, weights: undefined, tempo: { ...tempo, first: "lower" } }, true), "Pause");
 });
 
+test("a lift can name its own move at the top", () => {
+  const raise = { tempo: { ...tempo, topWord: "Curl up" }, loadMode: "bodyweight" } as SessionExercise;
+  assert.equal(phaseWord("top", raise, false), "Curl up");
+  assert.equal(phaseWord("top", raise, true), "Curl up");
+  assert.equal(phaseWord("top", { ...raise, tempo }, false), "Squeeze");
+  const jaw = { ...raise, tempo: { ...tempo, liftWord: "Open", lowerWord: "Close" } } as SessionExercise;
+  assert.deepEqual((["lift", "top", "lower", "rest"] as const).map((phase) => phaseWord(phase, jaw, false)), ["Open", "Squeeze", "Close", "Pause"]);
+});
+
 test("the first workout moves the weight until a few reps are left", () => {
   const press = { loadMode: "kg", repMin: 8, repMax: 10, increment: 7, weights: [11, 18, 25, 32, 39, 45, 52] } as SessionExercise;
   const bar = { loadMode: "per_side", repMin: 8, repMax: 10, increment: 2.5, barKg: 20 } as SessionExercise;

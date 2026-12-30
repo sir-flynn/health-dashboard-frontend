@@ -22,10 +22,12 @@ const WORDS: Record<PhaseName, string> = { lift: "Drive", top: "Squeeze", lower:
 /** At the bottom of a weight stack you stop just short, so it says so. After the last rep the weight goes down. */
 export function phaseWord(phase: PhaseName, { weights, tempo, loadMode }: SessionExercise, last: boolean): string {
   if (last && phase === "rest" && tempo?.first === "lift") return loadMode === "bodyweight" ? "Done" : "Set down";
-  return phase === "rest" && weights?.length ? "Hover" : WORDS[phase];
+  if (phase === "rest") return weights?.length ? "Hover" : WORDS.rest;
+  return { lift: tempo?.liftWord, top: tempo?.topWord, lower: tempo?.lowerWord }[phase] ?? WORDS[phase];
 }
 
-export function bottomTip({ weights }: SessionExercise): string {
+export function bottomTip({ weights, tempo }: SessionExercise): string {
+  if (tempo?.liftWord) return "Pause: stay relaxed, then go again.";
   return weights?.length
     ? "Hover: stop just above the stack, then drive again. Set it down after the last rep."
     : "Pause: stay tight at the bottom, then drive again.";

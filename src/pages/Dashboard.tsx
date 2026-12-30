@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api";
 import { Course } from "../components/Course";
 import { DayPicker } from "../components/DayPicker";
+import { HomeWorkouts } from "../components/HomeWorkouts";
 import { repCourse } from "../lib/course";
 import { clearSessionDrafts } from "../lib/draft";
 import { capitalize, formatDate, weekdayOf, weightLabel } from "../lib/format";
@@ -77,6 +78,8 @@ export function Dashboard() {
   if (data.needsSetup) return <Navigate to="/setup" replace />;
 
   const trained = new Set((data.gym ?? []).flatMap((day) => (day.doneOn ? [weekdayOf(day.doneOn)] : [])));
+  const liftsIn = (home: boolean) => new Set(data.programme.days.filter((day) => Boolean(day.home) === home).flatMap((day) => day.slots.map((slot) => slot.exerciseId)));
+  const [atHome, atGym] = [liftsIn(true), liftsIn(false)];
   const active = data.activeSession;
   const doneCount = active?.queue.filter((ex) => ex.status === "done").length ?? 0;
 
@@ -128,11 +131,12 @@ export function Dashboard() {
       {error ? <p className="error">{error}</p> : null}
 
       <DayPicker data={data} busy={busy} onStart={(dayId) => void start(dayId)} />
+      <HomeWorkouts data={data} busy={busy} onStart={(dayId) => void start(dayId)} />
 
       <section>
         <h2>Working weights</h2>
         <ul className="board">
-          {data.programme.exercises.map((ex) => {
+          {data.programme.exercises.filter((ex) => atGym.has(ex.id) || !atHome.has(ex.id)).map((ex) => {
             const last = data.last?.[ex.id];
             return (
               <li key={ex.id} className="board-row">

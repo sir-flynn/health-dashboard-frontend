@@ -67,17 +67,19 @@ export function DayEditor({ day, programme, open }: { day: DayPlan; programme: P
         <label htmlFor="workout-name">Name</label>
         <input id="workout-name" className="line-input" maxLength={40} autoComplete="off" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
       </div>
-      <section>
-        <h2>Which days?</h2>
-        <p className="quiet">With two workouts on a day, you pick one when you get there.</p>
-        <Choices
-          label="Days"
-          options={week.map(({ weekday }) => ({ value: weekday, text: capitalize(weekday).slice(0, 3) }))}
-          picked={draft.weekdays}
-          onChange={(picked) => setDraft({ ...draft, weekdays: week.map((slot) => slot.weekday).filter((weekday) => picked.includes(weekday)) })}
-        />
-        {draft.weekdays.length ? null : <p className="quiet">Without a day, it stays here but is not on the home page.</p>}
-      </section>
+      {day.home ? null : (
+        <section>
+          <h2>Which days?</h2>
+          <p className="quiet">With two workouts on a day, you pick one when you get there.</p>
+          <Choices
+            label="Days"
+            options={week.map(({ weekday }) => ({ value: weekday, text: capitalize(weekday).slice(0, 3) }))}
+            picked={draft.weekdays}
+            onChange={(picked) => setDraft({ ...draft, weekdays: week.map((slot) => slot.weekday).filter((weekday) => picked.includes(weekday)) })}
+          />
+          {draft.weekdays.length ? null : <p className="quiet">Without a day, it stays here but is not on the home page.</p>}
+        </section>
+      )}
       <h2>Lifts</h2>
       <ol className="slots">
         {slots.map((slot, index) => (

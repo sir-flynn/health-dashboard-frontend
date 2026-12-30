@@ -9,6 +9,10 @@ export interface Tempo {
   top: number;
   lower: number;
   rest: number;
+  /** What the pacer says instead of its usual words. A topWord means there is something to do at the top. */
+  liftWord?: string;
+  topWord?: string;
+  lowerWord?: string;
 }
 
 export interface SwapOption {
@@ -97,6 +101,8 @@ export interface DayPlan {
   detail: string;
   minutes: string;
   slots: Slot[];
+  /** Done at home on any day, so it is not part of the gym week. */
+  home?: boolean;
 }
 
 /** What can be chosen about a workout. Weekdays are in lower case, in the order of the week. */

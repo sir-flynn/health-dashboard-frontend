@@ -24,7 +24,7 @@ export function Plan() {
           return (
             <li key={day.id}>
               <button onClick={() => navigate(`/plan/${day.id}`)}>
-                <span>{weekdays.join(", ") || "Not in the week"}</span>
+                <span>{day.home ? "At home" : weekdays.join(", ") || "Not in the week"}</span>
                 <strong>{day.title}</strong>
                 <small>{day.slots.map((slot) => names.get(slot.exerciseId)).join(", ")}</small>
               </button>

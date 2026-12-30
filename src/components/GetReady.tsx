@@ -91,6 +91,7 @@ export function GetReady({
       <Course course={course} now={IN_VIEW} end={tempo ? repSeconds(tempo) * goal : goal} boat={signals.boat} />
       {children}
       {tempo && !waiting ? <p className="quiet">{bottomTip(exercise)}</p> : null}
+      {tempo?.topWord && signals.sound && !waiting ? <p className="quiet">{`When you hear the steady high note: ${tempo.topWord.toLowerCase()}. It stops when you lower.`}</p> : null}
       {waiting ? (
         <div className="row-actions">
           <button type="button" className="ghost" onClick={() => setReady(false)}>Not ready</button>

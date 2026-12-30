@@ -76,6 +76,7 @@ export function kindLabel(kind: string): string {
   if (kind === "test") return "Equipment test";
   if (kind === "legacy") return "Before the plan";
   if (kind === "planned") return "Planned session";
+  if (kind === "home") return "At home";
   return "Gym session";
 }
 

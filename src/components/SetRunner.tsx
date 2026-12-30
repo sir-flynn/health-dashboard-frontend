@@ -13,6 +13,8 @@ import { Readout } from "./Readout";
 export const COUNT_IN = 5;
 const LIFT_BUZZ = 55;
 const LOWER_BUZZ = 25;
+/** One long buzz, so it stands out from the strokes. */
+const TOP_BUZZ = 200;
 /** A longer gap than this between frames, in milliseconds, means the phone was locked or the app was left. */
 const AWAY = 2000;
 /** With Reduce Motion on, the picture of a hold moves once every few seconds. */
@@ -45,6 +47,7 @@ export function SetRunner({
   onCancel: () => void;
 }) {
   const { tempo } = exercise;
+  const topMoves = Boolean(tempo?.topWord);
   const [signals] = useSignals();
   const [elapsed, setElapsed] = useState(() => (Date.now() - startAt) / 1000);
   const [finished, setFinished] = useState(false);
@@ -96,10 +99,11 @@ export function SetRunner({
 
   function signal(next: Beat) {
     const phase = `${next.rep}:${next.phase}`;
-    if (phase !== last.current.phase && signals.sound) phaseSound(next.phase, next.seconds);
+    if (phase !== last.current.phase && signals.sound) phaseSound(next.phase, next.seconds, topMoves);
     const pulse = next.rep * 100 + next.pulse;
     if (pulse !== last.current.pulse && signals.vibrate) {
       if (next.phase === "lift") buzz(LIFT_BUZZ);
+      else if (next.phase === "top" && topMoves) buzz(TOP_BUZZ);
       else if (next.phase === "lower") buzz(LOWER_BUZZ);
     }
     last.current = { ...last.current, phase, pulse };
